@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>Spider-Voucher • Ultra Wide</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Chart JS buat grafik -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<div class="app-container">
+    <!-- HEADER GLOW -->
+    <div class="header-ultra">
+        <div class="logo-area">
+            <div class="spider-icon">🕷️</div>
+            <div>
+                <h1>SPIDER-VOUCHER</h1>
+                <p>WIFI ULTRA • PREMIUM</p>
+            </div>
+        </div>
+        <div class="header-actions">
+            <div class="brightness-slider">
+                <i class="fas fa-moon"></i>
+                <input type="range" id="brightnessSlider" min="0.5" max="1.5" step="0.01" value="1">
+                <i class="fas fa-sun"></i>
+            </div>
+            <button id="toggleModeBtn" class="mode-toggle"><i class="fas fa-magic"></i> Mode</button>
+        </div>
+    </div>
+
+    <!-- STOK CARD BESAR -->
+    <div class="stok-ultra" id="stokCard">
+        <div class="stok-lingkaran">
+            <span>STOK VOUCHER</span>
+            <div class="stok-nomor" id="stokValue">0</div>
+        </div>
+        <div class="progress-ultra">
+            <div class="progress-fill" id="progressFill"></div>
+            <span id="progressText">0 / 100</span>
+        </div>
+        <div class="harga-ultra">
+            <div>🔻 Beli <strong>Rp3.000</strong></div>
+            <div>💎 Jual <strong id="hargaJualDisplay">Rp4.000</strong> <button id="editHargaBtn" class="edit-mini"><i class="fas fa-pen"></i></button></div>
+            <div>✨ Laba <strong id="labaDisplay">Rp1.000</strong></div>
+        </div>
+        <div class="stok-control">
+            <input type="number" id="inputTambahStok" value="10">
+            <button id="btnTambahStok"><i class="fas fa-plus"></i> Tambah Stok</button>
+            <button id="btnSetStokAwal" class="outline">Set Stok</button>
+        </div>
+    </div>
+
+    <!-- TOMBOK MULAI JUALAN BESAR -->
+    <button id="btnMulaiJual" class="btn-jual-ultra">🕸️ MULAI JUALAN 🕷️</button>
+
+    <!-- GRAFIK & STATS -->
+    <div class="stats-row">
+        <div class="stat-card-glow">
+            <span>💰 OMSET</span>
+            <strong id="totalOmsetStat">Rp0</strong>
+        </div>
+        <div class="stat-card-glow">
+            <span>🏆 UNTUNG</span>
+            <strong id="totalUntungStat">Rp0</strong>
+        </div>
+        <div class="stat-card-glow">
+            <span>💵 CASH</span>
+            <strong id="uangCashStat">Rp0</strong>
+        </div>
+    </div>
+    
+    <!-- GRAFIK MINI -->
+    <div class="grafik-card">
+        <canvas id="stokChart" style="max-height: 120px; width: 100%;"></canvas>
+    </div>
+
+    <!-- PANEL UTANG & RIWAYAT -->
+    <div class="dual-panel">
+        <div class="panel">
+            <div class="panel-title">📌 UTANG KE OWNER</div>
+            <div class="utang-input-group">
+                <input type="number" id="inputUtang" placeholder="Nominal">
+                <button id="btnTambahUtang">Tambah</button>
+            </div>
+            <div class="utang-list" id="daftarUtangList"></div>
+            <div class="total-utang">Total Utang: <strong id="totalUtangDisplay">Rp0</strong></div>
+        </div>
+        <div class="panel">
+            <div class="panel-title">📜 RIWAYAT</div>
+            <div class="riwayat-filter">
+                <button id="filterAllBtn" class="active">Semua</button>
+                <button id="filterTodayBtn">Hari Ini</button>
+            </div>
+            <div id="riwayatList" class="riwayat-list-ultra"></div>
+            <div class="riwayat-actions">
+                <button id="btnUndoTransaksi"><i class="fas fa-undo-alt"></i> Undo</button>
+                <button id="btnExportStruk"><i class="fas fa-copy"></i> Export</button>
+                <button id="btnResetSemua" class="danger">Reset Semua</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- TEMPAT ALUR JUALAN (POPUP STYLE) -->
+<div id="alurModal" class="modal">
+    <div class="modal-content" id="alurContainer">
+        <div class="step-card">
+            <button id="btnMulaiJualModal" class="btn-start">🕸️ MULAI JUALAN 🕷️</button>
+        </div>
+    </div>
+</div>
+
+<canvas id="effectCanvas" class="effect-canvas"></canvas>
+<audio id="suaraCling" src="data:audio/wav;base64,U3RlYWx0aCBzb3VuZCBzaW11bGF0aW9uIGZvciBjbGluZyB0aGF0IGlzIHNob3J0IGFuZCBzd2VldC4gVGhpcyBpcyBhIGZha2UgYXVkaW8gZGF0YSB0byBhdm9pZCBicm93c2VyIGVycm9ycy4=" preload="auto"></audio>
+
+<script src="script.js"></script>
+</body>
+</html>
